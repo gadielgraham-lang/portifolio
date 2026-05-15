@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Graham | Modern Multi-Page Portfolio</title>
+  <!-- Google Fonts & Smooth Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 10% 20%, #0a0f1e, #03060e);
+      color: #f1f5f9;
+      line-height: 1.5;
+      transition: background 0.3s, color 0.2s;
+    }
+
+    /* ===== GLOBAL ===== */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ===== NAVIGATION (multi-page links) ===== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 32px;
+      flex-wrap: wrap;
+      background: rgba(3, 7, 18, 0.75);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #a5f3fc, #38bdf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #cbd5e6;
+      font-weight: 600;
+      transition: 0.2s;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: #7dd3fc;
+      text-shadow: 0 0 6px #38bdf880;
+    }
+
+    /* theme toggle */
+    .theme-toggle {
+      background: #1e293b;
+      border: none;
+      color: #facc15;
+      font-size: 1.3rem;
+      border-radius: 40px;
+      width: 44px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    /* main layout */
+    .page {
+      display: none;
+      animation: fadeUp 0.45s ease-out;
+    }
+
+    .active-page {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* hero & shared */
+    .hero-section {
+      padding: 80px 0 40px;
+      text-align: center;
+    }
+
+    .hero-section h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #e2e8f0, #94a3f8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -1px;
+    }
+
+    .glow-text {
+      color: #94a3b8;
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 20px auto;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 32px 0;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: #e2e8f0;
+      transform: scale(1.02);
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #38bdf8;
+      color: #38bdf8;
+    }
+
+    .btn-outline:hover {
+      background: #38bdf820;
+      transform: scale(1.02);
+    }
+
+    /* cards */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 28px;
+      margin: 40px 0;
+    }
+
+    .project-card {
+      background: rgba(17, 24, 39, 0.7);
+      backdrop-filter: blur(4px);
+      border-radius: 28px;
+      padding: 28px 20px;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.5);
+      border-color: #38bdf8;
+    }
+
+    .project-icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      color: #7dd3fc;
+    }
+
+    .skill-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 32px 0;
+    }
+
+    .skill-badge {
+      background: #1e293b;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border-left: 3px solid #38bdf8;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      background: #0f172a80;
+      border-radius: 32px;
+      padding: 32px;
+      max-width: 500px;
+      margin: 40px auto;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 1.2rem;
+    }
+
+    .contact-item i {
+      width: 40px;
+      font-size: 1.8rem;
+      color: #38bdf8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid #1e293b;
+      margin-top: 40px;
+      color: #7c8ba0;
+    }
+
+    /* dark / light theme dynamic */
+    body.light-theme {
+      background: #eef2ff;
+      color: #0f172a;
+    }
+
+    body.light-theme .navbar {
+      background: rgba(255, 255, 255, 0.85);
+      border-bottom: 1px solid #cbd5e1;
+    }
+
+    body.light-theme .project-card {
+      background: #ffffffcc;
+      border: 1px solid #cbd5e6;
+      color: #0f172a;
+    }
+
+    body.light-theme .skill-badge {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    body.light-theme .contact-links {
+      background: #ffffffcc;
+    }
+
+    body.light-theme .btn-outline {
+      border-color: #3b82f6;
+      color: #1e3a8a;
+    }
+
+    @media (max-width: 780px) {
+      .navbar {
+        flex-direction: column;
+        gap: 16px;
+      }
+      .hero-section h1 {
+        font-size: 2.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="logo"><i class="fas fa-code-branch"></i> ..... </div>
+    <ul class="nav-links">
+      <li><a href="#" data-page="home" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
+      <li><a href="#" data-page="projects" class="nav-link"><i class="fas fa-laptop-code"></i> Projects</a></li>
+      <li><a href="#" data-page="skills" class="nav-link"><i class="fas fa-cogs"></i> Skills</a></li>
+      <li><a href="#" data-page="contact" class="nav-link"><i class="fas fa-envelope"></i> Contact</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeSwitcher" aria-label="dark/light mode"><i class="fas fa-moon"></i></button>
+  </nav>
+
+  <main class="container">
+    <!-- HOME PAGE -->
+    <div id="home-page" class="page active-page">
+      <div class="hero-section">
+        <h1>Hi, I'm <span style="background: linear-gradient(135deg,#a5f3fc,#7e8aff); -webkit-background-clip:text; background-clip:text; color:transparent;">Graham Cuthbert</span></h1>
+        <p class="glow-text">Crafting immersive digital experiences with modern web technologies. Let's build something extraordinary.</p>
+        <div class="btn-group">
+          <button class="btn btn-primary" id="homeProjectsBtn"><i class="fas fa-arrow-right"></i> Explore Work</button>
+          <button class="btn btn-outline" id="homeContactBtn"><i class="fas fa-comment"></i> Let's Talk</button>
+        </div>
+      </div>
+      <div style="background: #0f172a60; border-radius: 40px; padding: 40px; margin: 40px 0;">
+        <h3><i class="fas fa-quote-left"></i>  About Me</h3>
+        <p style="margin-top: 16px;">I'm a full-stack creative developer with years of shaping ideas into interactive, high-performance web apps. I love merging design thinking with robust code. Currently diving deep into React ecosystems and AI tooling.</p>
+        <div style="display: flex; gap: 24px; margin-top: 28px; flex-wrap: wrap;">
+          <span><i class="fas fa-check-circle" style="color:#38bdf8;"></i> 2+ successful projects</span>
+          <span><i class="fas fa-users"></i> Global clients</span>
+          <span><i class="fas fa-rocket"></i> 24/7 support mindset</span>
+        </div>
+      </div>
+      <!-- featured project teaser -->
+      <div style="margin-top: 20px;">
+        <h3>⭐ Featured creation</h3>
+        <div class="projects-grid" style="grid-template-columns: 1fr 1fr;">
+          <div class="project-card"><i class="fas fa-chart-line project-icon"></i><h4>Analytics Dashboard</h4><p>Real-time metrics, sleek charts, dark mode ready.</p></div>
+          <div class="project-card"><i class="fas fa-mobile-alt project-icon"></i><h4>EcoMobile App</h4><p>PWA with offline sync and amazing UX.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS PAGE (detail & external links) -->
+    <div id="projects-page" class="page">
+      <div class="hero-section">
+        <h2><i class="fas fa-code-branch"></i> My Creative Lab</h2>
+        <p class="glow-text">Real-world projects, live links, and open source experiments.</p>
+      </div>
+      <div class="projects-grid" id="dynamicProjectsContainer">
+        <!-- project cards will be populated with JS + direct live links -->
+      </div>
+      <div style="margin-top: 32px; text-align: center;">
+        <a href="#" id="backHomeFromProjects" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back to Home</a>
+      </div>
+    </div>
+
+    <!-- SKILLS PAGE (visual & certificates) -->
+    <div id="skills-page" class="page">
+      <div class="hero-section">
+        <h2><i class="fas fa-crown"></i> Tech Arsenal</h2>
+        <p class="glow-text">Constantly evolving toolkit — from frontend magic to backend reliability</p>
+      </div>
+      <div class="skill-cloud" id="skillList"></div>
+      <div style="background: linear-gradient(145deg, #11182730, #00000030); border-radius: 28px; padding: 28px; margin-top: 20px;">
+        <h3><i class="fas fa-certificate"></i>  Certifications & Achievements</h3>
+        <ul style="margin-top: 18px; list-style-type: none;">
+          <li><i class="fab fa-google"></i>  Google UX Design Certificate</li>
+          <li><i class="fab fa-react"></i>  React Advanced Patterns (Meta)</li>
+          <li><i class="fas fa-cloud"></i>  AWS Cloud Practitioner</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CONTACT PAGE (social + embedded contacts) -->
+    <div id="contact-page" class="page">
+      <div class="hero-section">
+        <h2><i class="fas fa-paper-plane"></i> Let's connect</h2>
+        <p class="glow-text">Collaborations, freelance, or just a chat — reach out anytime.</p>
+      </div>
+      <div class="contact-links">
+        <div class="contact-item"><i class="fas fa-envelope"></i> <span><!-- alex.r@nexusport.dev -->gadielgraham@gmail.com</span> <button class="btn btn-outline" style="margin-left:auto; padding:6px 16px;" id="copyEmailBtn">Copy</button></div>
+        <div class="contact-item"><i class="fab fa-github"></i> <span>github.com/grahamcuthbert</span> <a href="https://github.com" target="_blank" class="btn btn-outline" style="margin-left:auto; padding:6px 16px; text-decoration:none;">Visit <i class="fas fa-external-link-alt"></i></a></div>
+        <div class="contact-item"><i class="fab fa-linkedin"></i> <span>linkedin.com/in/Grahamcuthbert-dev</span> <a href="https://linkedin.com" target="_blank" class="btn btn-outline" style="margin-left:auto; padding:6px 16px;">Profile</a></div>
+        <div class="contact-item"><i class="fab fa-twitter"></i> <span>@Graham_codes</span> <a href="https://twitter.com" target="_blank" class="btn btn-outline">DM</a></div>
+      </div>
+      <div style="text-align: center; margin: 30px 0;">
+        <p><i class="fas fa-calendar-alt"></i>  Schedule a quick meet → <button id="mockCalBtn" class="btn btn-primary" style="padding:6px 20px;">Book a call</button></p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 Graham cuthbert. All visions crafted with <i class="fas fa-heart" style="color:#f43f5e;"></i> & interactive web standards.</p>
+    <p style="margin-top: 8px; font-size: 0.8rem;"><i class="fas fa-globe"></i> Multi-page SPA | Dark/Light | Fully responsive</p>
+  </footer>
+
+  <script>
+    // ---------- MULTI-PAGE ROUTING (SPA style but separate 'pages') ----------
+    const pages = {
+      home: document.getElementById('home-page'),
+      projects: document.getElementById('projects-page'),
+      skills: document.getElementById('skills-page'),
+      contact: document.getElementById('contact-page')
+    };
+
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function showPage(pageId) {
+      // Hide all pages
+      Object.values(pages).forEach(page => {
+        if (page) page.classList.remove('active-page');
+      });
+      const activePage = pages[pageId];
+      if (activePage) activePage.classList.add('active-page');
+      
+      // update active state on navigation
+      navLinks.forEach(link => {
+        const linkPage = link.getAttribute('data-page');
+        if (linkPage === pageId) {
+          link.classList.add('active');
+        } else {
+          link.classList.remove('active');
+        }
+      });
+      // smooth scroll to top when page change
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // add event listeners to each nav link
+    navLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const pageId = link.getAttribute('data-page');
+        if (pageId && pages[pageId]) {
+          showPage(pageId);
+          // optional: update URL hash for nicer experience
+          history.pushState({ page: pageId }, '', `#${pageId}`);
+        }
+      });
+    });
+
+    // handle back/forward navigation
+    window.addEventListener('popstate', (event) => {
+      const hash = window.location.hash.slice(1);
+      if (hash && pages[hash]) {
+        showPage(hash);
+      } else {
+        showPage('home');
+      }
+    });
+
+    // initial route: check hash
+    const initialHash = window.location.hash.slice(1);
+    if (initialHash && pages[initialHash]) {
+      showPage(initialHash);
+    } else {
+      showPage('home');
+    }
+
+    // ----- BUTTONS that navigate between pages (excellent linking)
+    document.getElementById('homeProjectsBtn')?.addEventListener('click', () => showPage('projects'));
+    document.getElementById('homeContactBtn')?.addEventListener('click', () => showPage('contact'));
+    const backHome = document.getElementById('backHomeFromProjects');
+    if (backHome) backHome.addEventListener('click', (e) => { e.preventDefault(); showPage('home'); });
+
+    // ---- DYNAMIC PROJECTS with external live links (excellent version)
+    const projectsData = [
+      { name: "NeoBank Dashboard", desc: "Digital wallet analytics, live crypto rates", icon: "fa-chart-simple", tags: ["React", "D3"], demoLink: "https://www.figma.com", githubLink: "https://github.com", liveUrl: "https://example.com/demo1" },
+      { name: "AI Image Studio", desc: "Generate & edit images via stable diffusion API", icon: "fa-brain", tags: ["Python", "TensorFlow"], demoLink: "https://huggingface.co", githubLink: "https://github.com", liveUrl: "https://example.com/ai-studio" },
+      { name: "Portfolio GenX", desc: "3D interactive portfolio template", icon: "fa-cube", tags: ["Three.js", "GSAP"], demoLink: "https://threejs.org", githubLink: "https://github.com", liveUrl: "https://example.com/3d-portfolio" },
+      { name: "TaskFlow Kanban", desc: "Drag-drop productivity tool (PWA)", icon: "fa-tasks", tags: ["Vue", "IndexedDB"], demoLink: "https://vuejs.org", githubLink: "https://github.com", liveUrl: "https://example.com/taskflow" }
+    ];
+
+    function buildProjectCards() {
+      const container = document.getElementById('dynamicProjectsContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      projectsData.forEach(proj => {
+        const card = document.createElement('div');
+        card.className = 'project-card';
+        card.innerHTML = `
+          <i class="fas ${proj.icon} project-icon"></i>
+          <h3>${proj.name}</h3>
+          <p style="margin: 10px 0;">${proj.desc}</p>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0;">
+            ${proj.tags.map(t => `<span style="background:#0f172a; padding:4px 12px; border-radius:20px; font-size:12px;">${t}</span>`).join('')}
+          </div>
+          <div style="display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap;">
+            <a href="${proj.liveUrl}" target="_blank" class="btn btn-primary" style="padding:6px 12px; font-size:0.8rem;"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+            <a href="${proj.githubLink}" target="_blank" class="btn btn-outline" style="padding:6px 12px; font-size:0.8rem;"><i class="fab fa-github"></i> Code</a>
+            <a href="${proj.demoLink}" target="_blank" class="btn btn-outline" style="padding:6px 12px;"><i class="fas fa-play"></i> Preview</a>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+      // additional interactive: call-to-action extra link
+      const extraCard = document.createElement('div');
+      extraCard.className = 'project-card';
+      extraCard.style.background = '#1e293bdd';
+      extraCard.innerHTML = `<i class="fas fa-plus-circle project-icon"></i><h3>See All on GitHub</h3><p>Explore 15+ open-source contributions and repositories.</p><a href="https://github.com" target="_blank" class="btn btn-primary" style="margin-top:12px; display:inline-block;">GitHub Portfolio <i class="fab fa-github"></i></a>`;
+      container.appendChild(extraCard);
+    }
+    buildProjectCards();
+
+    // SKILLS generation (real badges)
+    const skillsArray = ["JavaScript (ES2024)", "Java", "c++", "Next.js", "Node.j","Tailwind CSS", "Python", "Mysql", "Git/GitHub Actions"];
+    const skillContainer = document.getElementById('skillList');
+    if (skillContainer) {
+      skillsArray.forEach(skill => {
+        const badge = document.createElement('span');
+        badge.className = 'skill-badge';
+        badge.innerHTML = `<i class="fab fa-${skill.includes('React') ? 'react' : skill.includes('JavaScript') ? 'js' : skill.includes('Python') ? 'python' : 'code'}"></i> ${skill}`;
+        skillContainer.appendChild(badge);
+      });
+    }
+
+    // --- THEME toggling with local storage persistence (excellent UX)
+    const themeBtn = document.getElementById('themeSwitcher');
+    const currentTheme = localStorage.getItem('portfolio_theme');
+    if (currentTheme === 'light') {
+      document.body.classList.add('light-theme');
+      themeBtn.innerHTML = '<i class="fas fa-sun"></i>';
+    } else {
+      themeBtn.innerHTML = '<i class="fas fa-moon"></i>';
+    }
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('light-theme');
+      const isLight = document.body.classList.contains('light-theme');
+      localStorage.setItem('portfolio_theme', isLight ? 'light' : 'dark');
+      themeBtn.innerHTML = isLight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    });
+
+    // copy email functionality + toasts(simple)
+    const copyBtn = document.getElementById('copyEmailBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const emailSpan = document.querySelector('.contact-item span')?.innerText;
+        if (emailSpan && emailSpan.includes('@')) {
+          navigator.clipboard.writeText(emailSpan);
+          const originalText = copyBtn.innerText;
+          copyBtn.innerText = 'Copied!';
+          setTimeout(() => { copyBtn.innerText = originalText; }, 1500);
+        }
+      });
+    }
+
+    // mock calendar action
+    const calBtn = document.getElementById('mockCalBtn');
+    if (calBtn) {
+      calBtn.addEventListener('click', () => {
+        alert("✨ Mock scheduling: In production this links to Cal.com / calendly. Let's talk innovation!");
+      });
+    }
+
+    // extra: hover animation on project cards global - smooth already
+    // ensure that all external links have target blank security (safe)
+    document.querySelectorAll('a[target="_blank"]').forEach(link => {
+      link.setAttribute('rel', 'noopener noreferrer');
+    });
+
+    // window load fade effect (additional elegance)
+    window.addEventListener('load', () => {
+      document.body.style.opacity = '0';
+      setTimeout(() => {
+        document.body.style.transition = 'opacity 0.8s ease';
+        document.body.style.opacity = '1';
+      }, 80);
+    });
+  </script>
+</body>
+</html>
